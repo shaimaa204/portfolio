@@ -126,9 +126,6 @@ nav a:hover,nav a.on{color:var(--paper);background:#ffffff12}
 .contact .actions{justify-content:center}
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 24px;padding-block:24px;color:var(--muted)}
 footer a:hover{color:var(--petal)}
-.palette{display:flex;gap:7px;align-items:center}
-.palette span{display:block;width:18px;height:18px;border-radius:4px;background:var(--swatch);border:1px solid var(--line);transition:transform .25s var(--ease)}
-.palette span:hover{transform:translateY(-3px)}
 
 /* ---------- case-study dialog ---------- */
 dialog.case{padding:0;margin:auto;border:1px solid #c688ef44;border-radius:22px;background:var(--surface);color:var(--paper);width:min(1040px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-shadow:0 40px 120px -30px #000}
@@ -434,7 +431,6 @@ const SITE={
     title:'Let’s talk.',
     text:'Open to AI Engineer and AI Developer roles, junior or internship, in Jordan or remote. The code for every project is on GitHub.'
   },
-  palette:[['Plum-black','#110a15'],['Burgundy','#4a0e28'],['Berry','#6e1a3c'],['Rose','#d95678'],['Petal','#f5c2cf'],['Lavender','#c688ef']],
 
   projects:[
     {
@@ -667,7 +663,17 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
       chips:['Hit@5 85.5% → 94.5%','MRR 0.646 → 0.827','23 tests + CI'],
       tags:['Python','sentence-transformers','rank-bm25','PyMuPDF','Groq','Gradio'],
       links:{code:'https://github.com/shaimaa204/jordan-labor-rag'},
-      graphic:{type:'none'}, figures:{},
+      graphic:{
+        type:'rag',
+        alt:'How the assistant answers a Jordanian-dialect question about overtime pay: an LLM rewrites it into formal legal Arabic, BM25 and dense search run side by side, weighted RRF fuses the rankings, and the answer cites Article 59. Below, Hit@5 rises from 85.5% with BM25 alone to 94.5% for the final system.',
+        question:{tag:'dialect',ar:'شو نسبة أجر الساعة الإضافية؟'},
+        rewrite:{name:'LLM rewrite',sub:'dialect questions only'},
+        retrievers:[{name:'BM25',sub:'normalized Arabic'},{name:'Dense',sub:'multilingual-e5 · ×2'}],
+        fusion:{name:'Weighted RRF',sub:'fuse the two rankings'},
+        answer:{label:'answer cites',ar:'المادة 59',sub:'overtime pay'},
+        metric:{name:'Hit@5 · 55 labelled questions',bars:[['BM25',.855,'85.5%'],['final',.945,'94.5%']]}
+      },
+      figures:{},
       caseStudy:{
         kicker:'Case study · Arabic RAG',
         lede:'Legal Arabic is formal; people ask in dialect. The project measures each retrieval choice on 55 hand-labelled questions and keeps only what helps.',
@@ -857,6 +863,38 @@ function vizPlanner(g,uid){
   return s;
 }
 
+function vizRag(g,uid){
+  let s=svgOpen(uid,'0 0 400 300',g.alt)+`<defs>${marker(uid+'p',C.petal,.7)}</defs>`;
+  const arrow=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2-2}" fill="none" stroke="${C.petal}" stroke-opacity=".45" stroke-width="1.2" marker-end="url(#${uid}p)"/>`;
+  const pill=(cx,y,w,n,col)=>`<rect x="${cx-w/2}" y="${y}" width="${w}" height="38" rx="19" fill="${C.node}" stroke="${col||'#fff'}" stroke-opacity="${col?.9:.2}" stroke-width="${col?1.4:1}"/>
+<text x="${cx}" y="${y+16}" text-anchor="middle" font-size="13.5" font-weight="650" fill="${C.paper}">${esc(n.name)}</text><text class="m" x="${cx}" y="${y+30}" text-anchor="middle" font-size="10.5" fill="${C.muted}">${esc(n.sub)}</text>`;
+  // dialect question
+  s+=`<rect x="16" y="10" width="368" height="40" rx="14" fill="${C.raise}" stroke="${C.petal}" stroke-opacity=".35"/>
+<text class="m" x="30" y="34" font-size="11" letter-spacing="1" fill="${C.lav}">${esc(g.question.tag.toUpperCase())}</text>
+<text class="ar" x="364" y="35" text-anchor="start" direction="rtl" unicode-bidi="embed" lang="ar" font-size="16" fill="${C.paper}">${esc(g.question.ar)}</text>`;
+  // rewrite, then the two retrievers, then fusion
+  s+=arrow(200,50,200,62)+pill(200,62,190,g.rewrite,C.lav);
+  s+=arrow(200,100,110,120)+arrow(200,100,290,120);
+  s+=pill(110,120,160,g.retrievers[0])+pill(290,120,160,g.retrievers[1]);
+  s+=arrow(110,158,200,176)+arrow(290,158,200,176);
+  s+=pill(200,176,190,g.fusion,C.rose);
+  // answer with the cited article
+  s+=arrow(200,214,200,226)+`<rect x="50" y="226" width="300" height="30" rx="10" fill="${C.raise}" stroke="${C.petal}" stroke-opacity=".45"/>
+<text class="m" x="64" y="245" font-size="11" fill="${C.lav}">${esc(g.answer.label)}</text>
+<rect x="160" y="232" width="78" height="18" rx="5" fill="${C.rose}" fill-opacity=".18" stroke="${C.rose}" stroke-opacity=".75"/>
+<text class="ar" x="199" y="245.5" text-anchor="middle" direction="rtl" unicode-bidi="embed" lang="ar" font-size="12.5" fill="${C.petal}">${esc(g.answer.ar)}</text>
+<text class="m" x="248" y="245" font-size="10.5" fill="${C.muted}">${esc(g.answer.sub)}</text>`;
+  // evaluation: Hit@5 before and after
+  const bx=78,bw=250;
+  s+=`<text class="m" x="16" y="272" font-size="10.5" fill="${C.muted}">${esc(g.metric.name)}</text>`;
+  g.metric.bars.forEach(([name,v,label],i)=>{const y=278+i*11,fin=i===g.metric.bars.length-1;
+    s+=`<text class="m" x="${bx-8}" y="${y+6.5}" text-anchor="end" font-size="10" fill="${fin?C.petal:C.muted}">${esc(name)}</text>
+<rect x="${bx}" y="${y}" width="${bw}" height="8" rx="4" fill="#fff" fill-opacity=".07"/>
+<rect x="${bx}" y="${y}" width="${(bw*v).toFixed(1)}" height="8" rx="4" fill="${fin?C.rose:C.berry}"/>
+<text class="m" x="${bx+bw+8}" y="${y+7}" font-size="10.5" font-weight="${fin?650:400}" fill="${fin?C.petal:C.muted}">${esc(label)}</text>`;});
+  return s+'</svg>';
+}
+
 function vizBars(f,uid){
   const W=280,x0=12;let y=18,s='';
   f.groups.forEach(gr=>{
@@ -948,7 +986,7 @@ ${blk(230,112,54,16,'rose')}${blk(230,132,54,16,'berry')}${blk(230,152,54,16,'ro
   return s;
 }
 
-const BUILDERS={pipeline:vizPipeline,planner:vizPlanner,bars:vizBars,waterfall:vizWaterfall,forecast:vizForecast,datamodel:vizModel,responsive:vizResponsive};
+const BUILDERS={pipeline:vizPipeline,planner:vizPlanner,rag:vizRag,bars:vizBars,waterfall:vizWaterfall,forecast:vizForecast,datamodel:vizModel,responsive:vizResponsive};
 const viz=(d,uid)=>d&&BUILDERS[d.type]?BUILDERS[d.type](d,uid):'<div class="tile-fallback" aria-hidden="true"></div>';
 
 /* ================= rendering ================= */
@@ -1042,7 +1080,7 @@ function render(){
 <div class="actions reveal" style="--i:3">${contactBtn(S.links.github,true)}${contactBtn(S.links.email)}${contactBtn(S.links.linkedin)}</div>`;
 
   $('footer').innerHTML=`<p>© ${new Date().getFullYear()} ${esc(S.name)} · <a href="${esc(S.links.github.url)}" target="_blank" rel="noopener">${esc(S.links.github.label)} ↗<span class="sr"> ${esc(S.ui.newTab)}</span></a></p>
-<div class="palette" role="img" aria-label="Portfolio color palette">${S.palette.map(([n,c])=>`<span style="--swatch:${c}" title="${esc(n)} ${c.toUpperCase()}"></span>`).join('')}</div><a href="#top">${esc(S.ui.backToTop)}</a>`;
+<a href="#top">${esc(S.ui.backToTop)}</a>`;
 }
 render();
 
