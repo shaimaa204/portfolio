@@ -117,6 +117,7 @@ nav a:hover,nav a.on{color:var(--paper);background:#ffffff12}
 .stack dt{font-weight:700;font-size:1.15rem}.stack dd{margin:4px 0 0;color:var(--muted)}
 .ph-list{display:grid;gap:10px}
 .ph-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed #f5c2cf40;border-radius:14px;padding:14px 16px}
+.ph-item.cred{border-style:solid;border-color:var(--line)}
 .ph-item p{font-weight:650}.ph-item small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
 
 /* ---------- contact + footer ---------- */
@@ -387,14 +388,14 @@ void main(){
    "support" row: one fills the row; two sit side by side.
    ===================================================================== */
 const SITE={
-  meta:{title:'Shaimaa AlQahwaji — AI Engineer',description:'Shaimaa AlQahwaji builds grounded, self-checking AI systems and ships full product frontends.'},
+  meta:{title:'Shaimaa AlQahwaji — AI Engineer',description:'Shaimaa AlQahwaji builds grounded, self-checking AI systems (multi-agent data analysis, Arabic RAG) and ships full product frontends.'},
   name:'Shaimaa AlQahwaji',
   monogram:'SA',
   nav:[['#work','Work'],['#about','About'],['#contact','Contact']],
   links:{
     github:{label:'GitHub',url:'https://github.com/shaimaa204'},
-    email:{label:'Email',url:null},       // placeholder: set url to 'mailto:…'
-    linkedin:{label:'LinkedIn',url:null}  // placeholder: set url to the profile URL
+    email:{label:'Email',url:'mailto:shaimaa.qahwaji7@gmail.com'},
+    linkedin:{label:'LinkedIn',url:'https://www.linkedin.com/in/shaimaa-alqahwaji-6bb501252'}
   },
   ui:{caseStudy:'Read case study',demo:'Live demo',code:'Code',close:'Close case study',newTab:'(opens in a new tab)',placeholder:'Placeholder',backToTop:'Back to top ↑',seeWork:'See the work'},
   hero:{
@@ -405,7 +406,7 @@ const SITE={
   work:{
     eyebrow:'Selected work',
     title:'Selected work',
-    intro:'A multi-agent data analyst that checks its own SQL, with its evaluation published, and a study planner built as a complete product frontend.'
+    intro:'A multi-agent data analyst that checks its own SQL, an Arabic legal assistant that cites the exact article, and a study planner built as a complete product frontend. Each one publishes its evaluation or tests.'
   },
   about:{
     eyebrow:'About',
@@ -415,22 +416,23 @@ const SITE={
       'I also ship complete product frontends. For ScholarFlow, that meant the data model, Firestore security rules, real-time sync and a responsive React interface.'
     ],
     toolkitLabel:'Tools used in these projects',
-    toolkit:['Python','LangGraph','DuckDB','Groq','Streamlit','pytest','GitHub Actions','Docker','React','TypeScript','Vite','Tailwind CSS','Firebase'],
+    toolkit:['Python','LangGraph','DuckDB','Groq','Streamlit','sentence-transformers','rank-bm25','Gradio','pytest','GitHub Actions','Docker','React','TypeScript','Vite','Tailwind CSS','Firebase'],
     focus:[
       ['Grounded AI systems','Multi-agent pipelines, self-critique and grounding checks'],
-      ['Evaluation','Held-out question sets, gold SQL and with/without comparisons'],
+      ['Arabic retrieval','Arabic normalization, hybrid BM25 + embedding search, dialect-aware query rewriting'],
+      ['Evaluation','Held-out question sets, gold SQL, Hit@k and MRR, with/without comparisons'],
       ['Product frontends','Data modeling, security rules, real-time state and responsive UI']
     ],
-    placeholders:[
-      ['Experience','Add roles, teams and dates'],
-      ['Education & credentials','Add degrees and certifications'],
-      ['Publications & talks','Add papers, posts or talks']
+    credentials:[
+      ['Education','B.Sc. in Artificial Intelligence · Zarqa University · 2026'],
+      ['Experience','AI Intern · Orange Jordan · 2026'],
+      ['Award','1st place, Early Detection Track · Future Health Impact Hackathon 2 (KHCC & Jordan Breast Cancer Program) · 2026, with OncoTrack (team project)']
     ]
   },
   contact:{
     eyebrow:'Contact',
     title:'Let’s talk.',
-    text:'The code for both projects is on GitHub.'
+    text:'Open to AI Engineer and AI Developer roles, junior or internship, in Jordan or remote. The code for every project is on GitHub.'
   },
   palette:[['Plum-black','#110a15'],['Burgundy','#4a0e28'],['Berry','#6e1a3c'],['Rose','#d95678'],['Petal','#f5c2cf'],['Lavender','#c688ef']],
 
@@ -567,15 +569,15 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
       name:'ScholarFlow',
       kicker:'Product & frontend engineering',
       tagline:'A study-planning web app for students.',
-      summary:'A study planner that ties daily study sessions and tasks to academic milestones. It has an interactive dashboard, inline task editing, timetable management, deadline reminders and real-time sync through Firebase Firestore.',
+      summary:'A study planner that ties daily study sessions and tasks to academic milestones. It has an interactive dashboard, inline task editing, timetable management, AI-generated study schedules (Gemini, called from the server so the key stays private) and real-time sync through Firebase Firestore.',
       chips:['Firestore security rules','Real-time sync','Responsive · mobile & desktop'],
-      tags:['React','TypeScript','Vite','Tailwind CSS','Firebase'],
+      tags:['React','TypeScript','Vite','Tailwind CSS','Firebase','Express','Gemini API'],
       links:{code:'https://github.com/shaimaa204/scholar-flow'},
       graphic:{
         type:'planner',
-        alt:'ScholarFlow weekly planner. Study blocks from Monday to Friday step toward an exam milestone flag on a timeline. A daily-goal ring, a synced indicator and a “Deadline in 2 days” reminder sit at the top.',
+        alt:'ScholarFlow weekly planner. Study blocks from Monday to Friday step toward an exam milestone flag on a timeline. A daily-goal ring, a synced indicator and an “Exam in 2 days” label sit at the top.',
         goal:{title:'Today',label:'daily goal',progress:.7},
-        notice:'Deadline in 2 days',
+        notice:'Exam in 2 days',
         synced:'synced',
         days:['MON','TUE','WED','THU','FRI'],
         hours:['08','10','12','14','16'],
@@ -612,7 +614,7 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
         facts:[
           ['Role','Product, data model and frontend'],
           ['Stack','React · TypeScript · Vite · Tailwind CSS · Firebase'],
-          ['Scope','Dashboard, tasks, timetable, reminders, sync']
+          ['Scope','Dashboard, tasks, timetable, AI schedules, sync']
         ],
         sections:[
           {h:'Problem',blocks:[
@@ -629,7 +631,7 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
             {list:[
               'An interactive dashboard with daily insights.',
               'Inline task editing and timetable management.',
-              'Deadline reminders tied to each milestone.',
+              'AI-generated daily study schedules from the student’s hours, subjects, tasks and exams.',
               'Real-time sync through Firebase Firestore.',
               'Responsive on mobile and desktop.'
             ]}
@@ -638,15 +640,65 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
             {defs:[
               ['Firestore rules','Access is enforced in the database, not only in the UI. The rules deny by default, and they let a signed-in user read and write only the documents that carry their own user ID.'],
               ['Real-time sync','Firestore’s real-time sync keeps the dashboard, timetable and tasks current without a manual refresh.'],
-              ['Data model','Study sessions and tasks point at a milestone, so deadline reminders and the daily view read the same data the timetable shows.']
+              ['Data model','Study sessions and tasks point at a milestone, so the daily view reads the same data the timetable shows.'],
+              ['AI on the server','The Gemini call runs in a small Express route, not in the browser, so the API key is never shipped to visitors. Input is validated and bounded, each visitor is rate-limited, and malformed AI output is dropped before it reaches the page.']
             ]}
           ]},
           {h:'What I’d add next',blocks:[
             {list:[
               'Automated tests for the security rules with the Firebase Emulator Suite, run in CI.',
               'Offline editing, with clear conflict handling when a device reconnects.',
-              'Calendar export for milestones, so exams and deadlines show up in a student’s own calendar.',
+              'Reminders before exam dates, and calendar export so exams show up in a student’s own calendar.',
               'A short usability study with students, to find where planning still takes too many steps.'
+            ]}
+          ]},
+          {h:'Links',blocks:[{links:true}]}
+        ]
+      }
+    }
+,
+    {
+      id:'labor-rag',
+      featured:false,
+      name:'Labor Law Assistant',
+      kicker:'Arabic RAG · Retrieval evaluation',
+      tagline:'Answers questions on the Jordanian Labor Law, citing the article.',
+      summary:'Ask in formal Arabic or Jordanian dialect. The assistant searches the law with hybrid BM25 and embedding retrieval, rewrites dialect questions into formal legal Arabic, and answers only from the retrieved articles, citing each one.',
+      chips:['Hit@5 85.5% → 94.5%','MRR 0.646 → 0.827','23 tests + CI'],
+      tags:['Python','sentence-transformers','rank-bm25','PyMuPDF','Groq','Gradio'],
+      links:{code:'https://github.com/shaimaa204/jordan-labor-rag'},
+      graphic:{type:'none'}, figures:{},
+      caseStudy:{
+        kicker:'Case study · Arabic RAG',
+        lede:'Legal Arabic is formal; people ask in dialect. The project measures each retrieval choice on 55 hand-labelled questions and keeps only what helps.',
+        facts:[
+          ['Role','Retrieval pipeline, evaluation and app'],
+          ['Stack','Python · sentence-transformers · rank-bm25 · PyMuPDF · Groq · Gradio'],
+          ['Eval','55 questions (35 formal, 20 dialect), labelled with the correct articles']
+        ],
+        sections:[
+          {h:'Problem',blocks:[
+            {p:'Keyword search breaks on dialect: a question like “بقدروا يجبروني أشتغل بمدينة ثانية” shares almost no words with the article that answers it. Arabic spelling variants and diacritics make exact matching worse.'}
+          ]},
+          {h:'Approach',blocks:[
+            {list:[
+              'Arabic-aware ingestion: repair the PDF text, normalize spelling variants, split by article.',
+              'Hybrid retrieval: BM25 plus multilingual embeddings, fused with weighted reciprocal rank fusion.',
+              'Dialect-only rewriting: a small detector sends only informal questions to the LLM for rewriting.',
+              'Grounded answers that cite the article numbers they come from.'
+            ]}
+          ]},
+          {h:'What the evaluation showed',blocks:[
+            {defs:[
+              ['Embeddings','Top-1 accuracy rose from 51% (BM25) to 69%.'],
+              ['Naive fusion hurts','Equal-weight fusion lowered top-1; weighting the dense ranking twice as much reached MRR 0.817.'],
+              ['Rewrite only dialect','Rewriting every question changed little (MRR 0.810). Rewriting only dialect questions gave the best result: MRR 0.827, Hit@5 94.5%.']
+            ]}
+          ]},
+          {h:'What I’d add next',blocks:[
+            {list:[
+              'Answer evaluation: faithfulness and citation accuracy, not only retrieval.',
+              'More dialect questions in the evaluation set.'
             ]}
           ]},
           {h:'Links',blocks:[{links:true}]}
@@ -983,7 +1035,7 @@ function render(){
 <div class="bio reveal" style="--i:2">${A.bio.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
 <ul class="chips toolkit reveal" style="--i:3" aria-label="${esc(A.toolkitLabel)}">${A.toolkit.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
 <div class="about-side"><dl class="stack">${A.focus.map(([t,d],i)=>`<div class="reveal" style="--i:${i+1}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
-<div class="ph-list reveal" style="--i:2">${A.placeholders.map(([t,d])=>`<div class="ph-item"><p>${esc(t)}<small>${esc(d)}</small></p><span class="ph-tag">${esc(S.ui.placeholder)}</span></div>`).join('')}</div></div>`;
+<div class="ph-list reveal" style="--i:2">${A.credentials.map(([t,d])=>`<div class="ph-item cred"><p>${esc(t)}<small>${esc(d)}</small></p></div>`).join('')}</div></div>`;
 
   const K=S.contact;
   $('contact').innerHTML=`<p class="eyebrow reveal">${esc(K.eyebrow)}</p><h2 class="reveal" style="--i:1" id="contactTitle">${esc(K.title)}</h2><p class="intro reveal" style="--i:2">${esc(K.text)}</p>
