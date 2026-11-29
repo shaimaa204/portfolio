@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#110a15">
 <meta name="color-scheme" content="dark">
 <title>Shaimaa AlQahwaji — AI Engineer</title>
-<meta name="description" content="Shaimaa AlQahwaji builds grounded, self-checking AI systems and ships full product frontends.">
+<meta name="description" content="Shaimaa AlQahwaji, AI engineer in Amman: LLM applications for Arabic, healthcare and data, measured on held-out evaluation sets.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -385,7 +385,7 @@ void main(){
    "support" row: one fills the row; two sit side by side.
    ===================================================================== */
 const SITE={
-  meta:{title:'Shaimaa AlQahwaji — AI Engineer',description:'Shaimaa AlQahwaji builds grounded, self-checking AI systems (multi-agent data analysis, Arabic RAG) and ships full product frontends.'},
+  meta:{title:'Shaimaa AlQahwaji — AI Engineer',description:'Shaimaa AlQahwaji, AI engineer in Amman: LLM applications for Arabic, healthcare and data, measured on held-out evaluation sets.'},
   name:'Shaimaa AlQahwaji',
   monogram:'SA',
   nav:[['#work','Work'],['#about','About'],['#contact','Contact']],
@@ -396,21 +396,21 @@ const SITE={
   },
   ui:{caseStudy:'Read case study',demo:'Live demo',code:'Code',close:'Close case study',newTab:'(opens in a new tab)',placeholder:'Placeholder',backToTop:'Back to top ↑',seeWork:'See the work'},
   hero:{
-    eyebrow:'AI & product engineer',
+    eyebrow:'AI Engineer · Amman, Jordan',
     lines:['Shaimaa','AlQahwaji.'],
-    text:'I build AI systems that check their own work, and I ship full product frontends.'
+    text:'I build LLM applications for Arabic, healthcare and data, and measure how well they work.'
   },
   work:{
     eyebrow:'Selected work',
     title:'Selected work',
-    intro:'A multi-agent data analyst that checks its own SQL, an Arabic legal assistant that cites the exact article, and a study planner built as a complete product frontend. Each one publishes its evaluation or tests.'
+    intro:'A multi-agent data analyst that checks its own SQL, an Arabic legal assistant that cites the exact article, and a study planner with AI-generated schedules. Each one publishes its evaluation or tests.'
   },
   about:{
     eyebrow:'About',
-    title:'Grounded AI, finished products.',
+    title:'Grounded AI, measured.',
     bio:[
       'I build AI systems that check their own work. In Basira, agents write SQL, a Critic reviews it, and a grounding check makes sure every number in the answer comes from the data. I measure that on held-out question sets with hand-written gold SQL.',
-      'I also ship complete product frontends. For ScholarFlow, that meant the data model, Firestore security rules, real-time sync and a responsive React interface.'
+      'I am an AI intern at Orange Jordan, and I work on AI for healthcare. Our team won first place at the Future Health Impact Hackathon with OncoTrack, a colorectal-cancer screening platform. My graduation project, MedEcho, turns doctor–patient conversations into medical reports; my part was report generation.'
     ],
     toolkitLabel:'Tools used in these projects',
     toolkit:['Python','LangGraph','DuckDB','Groq','Streamlit','sentence-transformers','rank-bm25','Gradio','pytest','GitHub Actions','Docker','React','TypeScript','Vite','Tailwind CSS','Firebase'],
@@ -418,7 +418,7 @@ const SITE={
       ['Grounded AI systems','Multi-agent pipelines, self-critique and grounding checks'],
       ['Arabic retrieval','Arabic normalization, hybrid BM25 + embedding search, dialect-aware query rewriting'],
       ['Evaluation','Held-out question sets, gold SQL, Hit@k and MRR, with/without comparisons'],
-      ['Product frontends','Data modeling, security rules, real-time state and responsive UI']
+      ['Shipping AI','Tests and CI, API keys kept on the server, live demos people can try']
     ],
     credentials:[
       ['Education','B.Sc. in Artificial Intelligence · Zarqa University · 2026'],
@@ -560,100 +560,6 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
       }
     },
     {
-      id:'scholarflow',
-      featured:false,
-      name:'ScholarFlow',
-      kicker:'Product & frontend engineering',
-      tagline:'A study-planning web app for students.',
-      summary:'A study planner that ties daily study sessions and tasks to academic milestones. It has an interactive dashboard, inline task editing, timetable management, AI-generated study schedules (Gemini, called from the server so the key stays private) and real-time sync through Firebase Firestore.',
-      chips:['Firestore security rules','Real-time sync','Responsive · mobile & desktop'],
-      tags:['React','TypeScript','Vite','Tailwind CSS','Firebase','Express','Gemini API'],
-      links:{code:'https://github.com/shaimaa204/scholar-flow'},
-      graphic:{
-        type:'planner',
-        alt:'ScholarFlow weekly planner. Study blocks from Monday to Friday step toward an exam milestone flag on a timeline. A daily-goal ring, a synced indicator and an “Exam in 2 days” label sit at the top.',
-        goal:{title:'Today',label:'daily goal',progress:.7},
-        notice:'Exam in 2 days',
-        synced:'synced',
-        days:['MON','TUE','WED','THU','FRI'],
-        hours:['08','10','12','14','16'],
-        today:1,
-        todayLabel:'today',
-        milestone:'exam · milestone',
-        blocks:[
-          {day:0,start:.25,len:1.1,tone:'berry',label:'read'},
-          {day:0,start:2.3,len:1,tone:'slot',label:'class'},
-          {day:1,start:1,len:1.4,tone:'rose',label:'study'},
-          {day:2,start:.2,len:.95,tone:'slot',label:'class'},
-          {day:2,start:1.95,len:1.1,tone:'berry',label:'task',check:true},
-          {day:3,start:2.65,len:1.3,tone:'rose',label:'study'},
-          {day:4,start:.35,len:1,tone:'slot',label:'class'},
-          {day:4,start:3.5,len:1.35,tone:'rose',label:'review'}
-        ]
-      },
-      figures:{
-        model:{
-          type:'datamodel',
-          alt:'Data model: User, then Courses, then Milestones, which branch into Study sessions and Tasks. Security rules restrict every level to its owner.',
-          nodes:[['User','signed-in owner'],['Courses','per user'],['Milestones','exams · deadlines'],['Study sessions','timetable'],['Tasks','inline editing']],
-          rule:'owner-only · security rules'
-        },
-        responsive:{
-          type:'responsive',
-          alt:'The same planner layout on a desktop screen and a phone, kept in step by live sync.',
-          labels:{desktop:'desktop',mobile:'mobile',sync:'live sync'}
-        }
-      },
-      caseStudy:{
-        kicker:'Case study · Product & frontend',
-        lede:'A study planner that connects each day’s sessions and tasks to the exams and deadlines they lead up to.',
-        facts:[
-          ['Role','Product, data model and frontend'],
-          ['Stack','React · TypeScript · Vite · Tailwind CSS · Firebase'],
-          ['Scope','Dashboard, tasks, timetable, AI schedules, sync']
-        ],
-        sections:[
-          {h:'Problem',blocks:[
-            {p:'A study plan helps only when today’s work connects to what is coming: the exam, the deadline, the milestone. ScholarFlow ties daily study sessions and tasks to those academic milestones, so each day’s plan shows what it is for.'}
-          ]},
-          {h:'My role',blocks:[
-            {p:'I built ScholarFlow as a complete product frontend: the data model, the Firestore security rules, the real-time state and the responsive React interface.'}
-          ]},
-          {h:'Approach',blocks:[
-            {figs:[
-              {fig:'model',caption:'The data model. Everything hangs off the milestone that sessions and tasks work toward.'},
-              {fig:'responsive',caption:'One layout on mobile and desktop, kept current by Firestore sync.'}
-            ]},
-            {list:[
-              'An interactive dashboard with daily insights.',
-              'Inline task editing and timetable management.',
-              'AI-generated daily study schedules from the student’s hours, subjects, tasks and exams.',
-              'Real-time sync through Firebase Firestore.',
-              'Responsive on mobile and desktop.'
-            ]}
-          ]},
-          {h:'Engineering decisions',blocks:[
-            {defs:[
-              ['Firestore rules','Access is enforced in the database, not only in the UI. The rules deny by default, and they let a signed-in user read and write only the documents that carry their own user ID.'],
-              ['Real-time sync','Firestore’s real-time sync keeps the dashboard, timetable and tasks current without a manual refresh.'],
-              ['Data model','Study sessions and tasks point at a milestone, so the daily view reads the same data the timetable shows.'],
-              ['AI on the server','The Gemini call runs in a small Express route, not in the browser, so the API key is never shipped to visitors. Input is validated and bounded, each visitor is rate-limited, and malformed AI output is dropped before it reaches the page.']
-            ]}
-          ]},
-          {h:'What I’d add next',blocks:[
-            {list:[
-              'Automated tests for the security rules with the Firebase Emulator Suite, run in CI.',
-              'Offline editing, with clear conflict handling when a device reconnects.',
-              'Reminders before exam dates, and calendar export so exams show up in a student’s own calendar.',
-              'A short usability study with students, to find where planning still takes too many steps.'
-            ]}
-          ]},
-          {h:'Links',blocks:[{links:true}]}
-        ]
-      }
-    }
-,
-    {
       id:'labor-rag',
       featured:false,
       name:'Labor Law Assistant',
@@ -705,6 +611,99 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
             {list:[
               'Answer evaluation: faithfulness and citation accuracy, not only retrieval.',
               'More dialect questions in the evaluation set.'
+            ]}
+          ]},
+          {h:'Links',blocks:[{links:true}]}
+        ]
+      }
+    },
+    {
+      id:'scholarflow',
+      featured:false,
+      name:'ScholarFlow',
+      kicker:'Full-stack · AI scheduling',
+      tagline:'A study-planning web app for students.',
+      summary:'A study planner that ties daily study sessions and tasks to academic milestones. It has an interactive dashboard, inline task editing, timetable management, AI-generated study schedules (Gemini, called from the server so the key stays private) and real-time sync through Firebase Firestore.',
+      chips:['Firestore security rules','Real-time sync','Responsive · mobile & desktop'],
+      tags:['React','TypeScript','Vite','Tailwind CSS','Firebase','Express','Gemini API'],
+      links:{code:'https://github.com/shaimaa204/scholar-flow'},
+      graphic:{
+        type:'planner',
+        alt:'ScholarFlow weekly planner. Study blocks from Monday to Friday step toward an exam milestone flag on a timeline. A daily-goal ring, a synced indicator and an “Exam in 2 days” label sit at the top.',
+        goal:{title:'Today',label:'daily goal',progress:.7},
+        notice:'Exam in 2 days',
+        synced:'synced',
+        days:['MON','TUE','WED','THU','FRI'],
+        hours:['08','10','12','14','16'],
+        today:1,
+        todayLabel:'today',
+        milestone:'exam · milestone',
+        blocks:[
+          {day:0,start:.25,len:1.1,tone:'berry',label:'read'},
+          {day:0,start:2.3,len:1,tone:'slot',label:'class'},
+          {day:1,start:1,len:1.4,tone:'rose',label:'study'},
+          {day:2,start:.2,len:.95,tone:'slot',label:'class'},
+          {day:2,start:1.95,len:1.1,tone:'berry',label:'task',check:true},
+          {day:3,start:2.65,len:1.3,tone:'rose',label:'study'},
+          {day:4,start:.35,len:1,tone:'slot',label:'class'},
+          {day:4,start:3.5,len:1.35,tone:'rose',label:'review'}
+        ]
+      },
+      figures:{
+        model:{
+          type:'datamodel',
+          alt:'Data model: User, then Courses, then Milestones, which branch into Study sessions and Tasks. Security rules restrict every level to its owner.',
+          nodes:[['User','signed-in owner'],['Courses','per user'],['Milestones','exams · deadlines'],['Study sessions','timetable'],['Tasks','inline editing']],
+          rule:'owner-only · security rules'
+        },
+        responsive:{
+          type:'responsive',
+          alt:'The same planner layout on a desktop screen and a phone, kept in step by live sync.',
+          labels:{desktop:'desktop',mobile:'mobile',sync:'live sync'}
+        }
+      },
+      caseStudy:{
+        kicker:'Case study · Full-stack app',
+        lede:'A study planner that connects each day’s sessions and tasks to the exams and deadlines they lead up to.',
+        facts:[
+          ['Role','Product, data model and frontend'],
+          ['Stack','React · TypeScript · Vite · Tailwind CSS · Firebase'],
+          ['Scope','Dashboard, tasks, timetable, AI schedules, sync']
+        ],
+        sections:[
+          {h:'Problem',blocks:[
+            {p:'A study plan helps only when today’s work connects to what is coming: the exam, the deadline, the milestone. ScholarFlow ties daily study sessions and tasks to those academic milestones, so each day’s plan shows what it is for.'}
+          ]},
+          {h:'My role',blocks:[
+            {p:'I built ScholarFlow as a complete product frontend: the data model, the Firestore security rules, the real-time state and the responsive React interface.'}
+          ]},
+          {h:'Approach',blocks:[
+            {figs:[
+              {fig:'model',caption:'The data model. Everything hangs off the milestone that sessions and tasks work toward.'},
+              {fig:'responsive',caption:'One layout on mobile and desktop, kept current by Firestore sync.'}
+            ]},
+            {list:[
+              'An interactive dashboard with daily insights.',
+              'Inline task editing and timetable management.',
+              'AI-generated daily study schedules from the student’s hours, subjects, tasks and exams.',
+              'Real-time sync through Firebase Firestore.',
+              'Responsive on mobile and desktop.'
+            ]}
+          ]},
+          {h:'Engineering decisions',blocks:[
+            {defs:[
+              ['Firestore rules','Access is enforced in the database, not only in the UI. The rules deny by default, and they let a signed-in user read and write only the documents that carry their own user ID.'],
+              ['Real-time sync','Firestore’s real-time sync keeps the dashboard, timetable and tasks current without a manual refresh.'],
+              ['Data model','Study sessions and tasks point at a milestone, so the daily view reads the same data the timetable shows.'],
+              ['AI on the server','The Gemini call runs in a small Express route, not in the browser, so the API key is never shipped to visitors. Input is validated and bounded, each visitor is rate-limited, and malformed AI output is dropped before it reaches the page.']
+            ]}
+          ]},
+          {h:'What I’d add next',blocks:[
+            {list:[
+              'Automated tests for the security rules with the Firebase Emulator Suite, run in CI.',
+              'Offline editing, with clear conflict handling when a device reconnects.',
+              'Reminders before exam dates, and calendar export so exams show up in a student’s own calendar.',
+              'A short usability study with students, to find where planning still takes too many steps.'
             ]}
           ]},
           {h:'Links',blocks:[{links:true}]}
