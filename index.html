@@ -156,6 +156,7 @@ html:has(dialog[open]){overflow:hidden}
 .fig-art svg{width:100%;height:auto;display:block;margin-inline:auto;max-width:460px}
 .fig-art svg.pipe{max-width:420px}
 .fig figcaption{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.fig-media img{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
 .defs{margin:0;display:grid}
 .defs div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -600,6 +601,7 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
           ]},
           {h:'Approach',blocks:[
             {fig:'graphic',caption:'Real output for a patient from the unseen hospital. Only alerts in the 12 hours before onset count as warnings; earlier ones count as false alarms.'},
+            {media:{src:'assets/sepsis-demo.gif',w:800,h:567,alt:'Screen recording of the Streamlit demo: choosing a hospital-B patient who develops sepsis, the risk curve with an alert 12 hours before onset, vital signs, the SHAP explanation updating as the hour changes, a patient without sepsis and no alerts, and the results tables.',caption:'The demo. Two hospital-B patients picked as clear examples: one warned 12 hours before sepsis onset, one without sepsis and no alerts. The rates over all patients are in Evaluation below.'}},
             {list:[
               '153 causal features per patient-hour: latest values, 6-hour trends and variability, change since admission, hours since each test, shock index, SIRS and qSOFA.',
               'LightGBM trained on hospital A with a patient-level 70/15/15 split; hospital B (20,000 patients) held out completely.',
@@ -1148,6 +1150,7 @@ function block(b,p,uid){
   if(b.list)return `<ul class="list">${b.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   if(b.defs)return `<dl class="defs">${b.defs.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
   if(b.chips)return `<ul class="chips">${b.chips.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
+  if(b.media)return `<figure class="fig"><div class="fig-media"><img src="${esc(b.media.src)}" alt="${esc(b.media.alt)}" width="${b.media.w}" height="${b.media.h}" loading="lazy" decoding="async"></div>${b.media.caption?`<figcaption>${esc(b.media.caption)}</figcaption>`:''}</figure>`;
   if(b.fig)return figure(b,p,uid);
   if(b.figs)return `<div class="figs">${b.figs.map((f,j)=>figure(f,p,uid+'f'+j)).join('')}</div>`;
   if(b.table)return `<div class="tbl-wrap"><table class="tbl"><thead><tr>${b.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
