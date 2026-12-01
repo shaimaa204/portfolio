@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#110a15">
 <meta name="color-scheme" content="dark">
 <title>Shaimaa AlQahwaji — AI Engineer</title>
-<meta name="description" content="Shaimaa AlQahwaji, AI engineer in Amman: LLM applications for Arabic, healthcare and data, measured on held-out evaluation sets.">
+<meta name="description" content="Shaimaa AlQahwaji, AI engineer in Amman: LLM applications and clinical machine learning for Arabic, healthcare and data, measured on held-out evaluation sets.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -385,7 +385,7 @@ void main(){
    "support" row: one fills the row; two sit side by side.
    ===================================================================== */
 const SITE={
-  meta:{title:'Shaimaa AlQahwaji — AI Engineer',description:'Shaimaa AlQahwaji, AI engineer in Amman: LLM applications for Arabic, healthcare and data, measured on held-out evaluation sets.'},
+  meta:{title:'Shaimaa AlQahwaji — AI Engineer',description:'Shaimaa AlQahwaji, AI engineer in Amman: LLM applications and clinical machine learning for Arabic, healthcare and data, measured on held-out evaluation sets.'},
   name:'Shaimaa AlQahwaji',
   monogram:'SA',
   nav:[['#work','Work'],['#about','About'],['#contact','Contact']],
@@ -398,12 +398,12 @@ const SITE={
   hero:{
     eyebrow:'AI Engineer · Amman, Jordan',
     lines:['Shaimaa','AlQahwaji.'],
-    text:'I build LLM applications for Arabic, healthcare and data, and measure how well they work.'
+    text:'I build AI for Arabic, healthcare and data, from LLM applications to clinical risk models, and measure how well they work.'
   },
   work:{
     eyebrow:'Selected work',
     title:'Selected work',
-    intro:'A multi-agent data analyst that checks its own SQL, an Arabic legal assistant that cites the exact article, and a study planner with AI-generated schedules. Each one publishes its evaluation or tests.'
+    intro:'A multi-agent data analyst that checks its own SQL, a sepsis early-warning model tested on a hospital it never saw, an Arabic legal assistant that cites the exact article, and a study planner with AI-generated schedules. Each one publishes its evaluation or tests.'
   },
   about:{
     eyebrow:'About',
@@ -413,10 +413,11 @@ const SITE={
       'I am an AI intern at Orange Jordan, and I work on AI for healthcare. Our team won first place at the Future Health Impact Hackathon with OncoTrack, a colorectal-cancer screening platform. My graduation project, MedEcho, turns doctor–patient conversations into medical reports; my part was report generation.'
     ],
     toolkitLabel:'Tools used in these projects',
-    toolkit:['Python','LangGraph','DuckDB','Groq','Streamlit','sentence-transformers','rank-bm25','Gradio','pytest','GitHub Actions','Docker','React','TypeScript','Vite','Tailwind CSS','Firebase'],
+    toolkit:['Python','LightGBM','scikit-learn','SHAP','LangGraph','DuckDB','Groq','Streamlit','sentence-transformers','rank-bm25','Gradio','pytest','GitHub Actions','Docker','React','TypeScript','Vite','Tailwind CSS','Firebase'],
     focus:[
       ['Grounded AI systems','Multi-agent pipelines, self-critique and grounding checks'],
       ['Arabic retrieval','Arabic normalization, hybrid BM25 + embedding search, dialect-aware query rewriting'],
+      ['Clinical machine learning','Risk models on ICU time series, external validation on an unseen hospital, alarm-burden metrics'],
       ['Evaluation','Held-out question sets, gold SQL, Hit@k and MRR, with/without comparisons'],
       ['Shipping AI','Tests and CI, API keys kept on the server, live demos people can try']
     ],
@@ -553,6 +554,88 @@ for match in ([] if dedupes else re.finditer(r"avg\\s*\\(", low)):
               'Two failures came from the Router misclassifying questions. The routing has been changed, and a new holdout set is needed to measure that fix.',
               '20 months of data is too little to learn yearly seasonality.',
               'No single forecasting model wins. In the backtest, damped trend won for revenue (9.6% vs. 10.8% error) and simple smoothing won for orders (6.5% vs. 7.0%).'
+            ]}
+          ]},
+          {h:'Links',blocks:[{links:true}]}
+        ]
+      }
+    },
+    {
+      id:'sepsis',
+      featured:true,
+      name:'Sepsis Early Warning',
+      kicker:'Featured · Clinical ML · External validation',
+      tagline:'Warns ICU staff of sepsis hours before onset, tested on a hospital it never saw.',
+      summary:'An hourly sepsis risk score from routine vitals and labs, built on 40,336 real ICU stays. Trained on one hospital system and tested on another, and judged the way a bedside alarm is used: how many septic patients get a warning in time, and how many false alarms it costs.',
+      stats:[
+        {value:'85% · 8 h',label:'septic patients warned · median hours before onset'},
+        {value:'90 vs 178',label:'false alerts per 100 patient-days · model vs SIRS'},
+        {value:'0.79',label:'AUROC on an unseen hospital (0.83 on held-out patients)'}
+      ],
+      tags:['Python','LightGBM','scikit-learn','SHAP','pandas','Streamlit'],
+      links:{code:'https://github.com/shaimaa204/sepsis-early-warning'},
+      graphic:{
+        type:'risk',
+        alt:'Hourly sepsis risk over 104 hours for a patient from the unseen hospital. Risk stays low, rises from about hour 55 and climbs before clinical sepsis onset at hour 100. Alerts that fire in the 12 hours before onset count as warnings: the first is 11 hours before onset. Earlier alerts count as false alarms. Below, false alerts per 100 patient-days: SIRS 178, the model 90.',
+        title:'risk · patient from the unseen hospital',
+        hours:104,step:2,rmax:.3,threshold:.0225,onset:100,window:12,
+        risk:[0.016,0.069,0.049,0.052,0.015,0.013,0.017,0.016,0.033,0.02,0.005,0.004,0.005,0.006,0.005,0.006,0.005,0.005,0.005,0.004,0.004,0.004,0.005,0.005,0.007,0.007,0.011,0.023,0.034,0.052,0.073,0.063,0.113,0.15,0.153,0.081,0.09,0.079,0.07,0.135,0.101,0.089,0.121,0.09,0.111,0.072,0.076,0.075,0.115,0.214,0.216,0.246],
+        alerts:[1,15,54,61,68,75,82,89,96,103],
+        labels:{window:'12 h window',threshold:'alert threshold',onset:'sepsis onset',lead:'11 h warning',alerts:'▲ alerts · filled = in time'},
+        metric:{name:'false alerts / 100 patient-days',bars:[['qSOFA',219],['SIRS ≥ 2',178],['model',90]]}
+      },
+      figures:{},
+      caseStudy:{
+        kicker:'Case study · Clinical machine learning',
+        lede:'A sepsis alarm is only useful if it fires early enough to act on and rarely enough that staff still trust it. This project measures both, on a hospital the model never saw.',
+        facts:[
+          ['Role','Data pipeline, features, modelling, evaluation and demo'],
+          ['Stack','Python · LightGBM · scikit-learn · SHAP · pandas · Streamlit'],
+          ['Data','PhysioNet/CinC Challenge 2019 · 40,336 ICU stays · 1.55M patient-hours · 2 US hospital systems']
+        ],
+        sections:[
+          {h:'Problem',blocks:[
+            {p:'Sepsis is one of the leading causes of death in hospital, and every hour of delay in treatment raises mortality. Hospitals already screen with simple rules such as SIRS and qSOFA, but these fire so often that staff learn to ignore them.'},
+            {p:'The questions: can a model built on routine vitals and labs warn hours before onset, does it still work in another hospital, and how many false alarms does it cost?'}
+          ]},
+          {h:'Approach',blocks:[
+            {fig:'graphic',caption:'Real output for a patient from the unseen hospital. Only alerts in the 12 hours before onset count as warnings; earlier ones count as false alarms.'},
+            {list:[
+              '153 causal features per patient-hour: latest values, 6-hour trends and variability, change since admission, hours since each test, shock index, SIRS and qSOFA.',
+              'LightGBM trained on hospital A with a patient-level 70/15/15 split; hospital B (20,000 patients) held out completely.',
+              'Alert threshold chosen on validation patients to maximise the official challenge utility score; alerts re-fire at most every 6 hours.',
+              'Baselines: logistic regression on the same features, SIRS ≥ 2 and qSOFA.',
+              'SHAP values explain every hourly risk in the demo, so a nurse can see why an alarm fired.'
+            ]},
+            {chips:['Python','LightGBM','scikit-learn','SHAP','pandas','Streamlit','pytest · 12 tests','ruff','GitHub Actions CI']}
+          ]},
+          {h:'Evaluation',blocks:[
+            {p:'A patient counts as warned only if an alert fires in the 12 hours before onset.'},
+            {table:{head:['Model','AUROC (A / B)','Warned (A / B)','False alerts per 100 patient-days (A / B)'],rows:[
+              ['LightGBM','0.829 / 0.792','85% / 71%','90 / 52'],
+              ['Logistic regression','0.802 / 0.740','85% / 66%','97 / 69'],
+              ['SIRS ≥ 2','0.611 / 0.665','81% / 78%','178 / 139'],
+              ['qSOFA (2 of 3 items)','0.579 / 0.579','86% / 78%','219 / 192']
+            ]}},
+            {p:'A = held-out patients from the training hospital; B = the unseen hospital. At about the same share of patients warned, the model raises half the false alarms of SIRS. In hospital B, SIRS and qSOFA score below zero on the challenge utility: their false alarms cost more than their warnings earn.'}
+          ]},
+          {h:'Engineering decisions',blocks:[
+            {h4:'Split by patient, not by row'},
+            {p:'Hours of one ICU stay are near-copies of each other. A random row split lets the model recognise test patients it has already seen.'},
+            {compare:{
+              before:{tag:'Rows split at random',mark:'✕ leaked',value:'0.995',unit:'AUROC',note:'Drops to 0.717 on the unseen hospital: it memorised patients.'},
+              after:{tag:'Patients split',mark:'✓ honest',value:'0.829',unit:'AUROC',note:'0.792 on the unseen hospital.'}
+            }},
+            {h4:'A warning has to be early enough, but not too early'},
+            {p:'The first metric counted any alert before onset. It reported 90% of patients warned, 41 hours ahead, and made SIRS look just as good. Those were alerts on day one for sepsis on day three. Counting only alerts in the 12 hours before onset gave the real picture: 85% warned, 8 hours ahead, with half the false alarms of SIRS. A test keeps the rule in place.'},
+            {h4:'The model partly learns what clinicians do'},
+            {p:'The most important feature is how long ago oxygen settings were recorded: when staff start recording them, they are already worried. Removing the 62 features about when things were measured lowers AUROC from 0.829 to 0.786 (0.792 to 0.740 in hospital B). They stay in, but the model would need monitoring if a hospital changed its testing routine.'}
+          ]},
+          {h:'Honest limits',blocks:[
+            {list:[
+              'Only 1 in 13 alerts is followed by sepsis within 12 hours. The threshold sets the trade-off: 0.05 cuts false alarms to 37 per 100 patient-days but warns 57% of patients.',
+              'The threshold and calibration from hospital A do not transfer exactly: in hospital B the top risk decile is over-confident (12% predicted vs 7% observed). A new hospital would need local re-tuning.',
+              'Two US hospital systems; patients and testing routines in Jordan would differ. A real alarm would also need a prospective silent trial.'
             ]}
           ]},
           {h:'Links',blocks:[{links:true}]}
@@ -894,6 +977,38 @@ function vizRag(g,uid){
   return s+'</svg>';
 }
 
+function vizRisk(g,uid){
+  // real hourly risk of one hospital-B patient (every 2nd hour), from the project's demo
+  const X0=34,X1=304,Y0=160,Y1=50,hmax=g.hours,rmax=g.rmax;
+  const x=h=>(X0+(X1-X0)*h/hmax).toFixed(1),y=r=>(Y0-(Y0-Y1)*Math.min(r,rmax)/rmax).toFixed(1);
+  const on=g.onset,w0=on-g.window,ty=y(g.threshold);
+  let s=svgOpen(uid,'0 0 320 272',g.alt);
+  s+=`<text class="m" x="16" y="16" font-size="10.5" fill="${C.muted}">${esc(g.title)}</text>
+<rect x="${x(w0)}" y="${Y1-6}" width="${(x(on)-x(w0)).toFixed(1)}" height="${Y0-Y1+6}" fill="${C.lav}" fill-opacity=".13"/>
+<text class="m" x="${x(w0)-4}" y="${Y1+4}" text-anchor="end" font-size="10" fill="${C.lav}">${esc(g.labels.window)}</text>
+<path d="M${X0} ${Y0}H${X1}" stroke="#fff" stroke-opacity=".25"/>
+<path d="M${X0} ${ty}H${X1}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 4"/>
+<text class="m" x="${x(22)}" y="${ty-5}" font-size="9.5" fill="${C.muted}">${esc(g.labels.threshold)}</text>
+<path d="M${x(on)} ${Y1-10}V${Y0}" stroke="${C.rose}" stroke-width="1.6"/>
+<text class="m" x="316" y="${Y1-14}" text-anchor="end" font-size="10" fill="${C.rose}">${esc(g.labels.onset)}</text>
+<polyline points="${g.risk.map((r,i)=>x(i*g.step)+','+y(r)).join(' ')}" fill="none" stroke="${C.petal}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  g.alerts.forEach(h=>{const ok=h>=w0&&h<=on,cx=+x(h),cy=Y0+10;
+    s+=`<path d="M${cx} ${cy-5}L${cx+5} ${cy+4}H${cx-5}Z" fill="${ok?C.rose:'none'}" stroke="${ok?C.rose:C.muted}" stroke-opacity="${ok?1:.6}"/>`;});
+  const first=g.alerts.find(h=>h>=w0&&h<=on),bx=+x(first),ex=+x(on),by=Y0+24;
+  s+=`<path d="M${bx} ${by-4}V${by}H${ex}V${by-4}" fill="none" stroke="${C.rose}" stroke-opacity=".8"/>
+<text x="${(bx+ex)/2}" y="${by+13}" text-anchor="middle" font-size="11.5" font-weight="650" fill="${C.petal}">${esc(g.labels.lead)}</text>
+<text class="m" x="${X0}" y="${Y0+30}" font-size="9.5" fill="${C.muted}">${esc(g.labels.alerts)}</text>`;
+  // alarm burden: model vs bedside screen
+  const bx0=110,bw=170,mx=Math.max(...g.metric.bars.map(b=>b[1]));
+  s+=`<text class="m" x="16" y="224" font-size="10.5" fill="${C.muted}">${esc(g.metric.name)}</text>`;
+  g.metric.bars.forEach(([name,v],i)=>{const yy=231+i*13,fin=i===g.metric.bars.length-1;
+    s+=`<text class="m" x="${bx0-8}" y="${yy+7}" text-anchor="end" font-size="10" fill="${fin?C.petal:C.muted}">${esc(name)}</text>
+<rect x="${bx0}" y="${yy}" width="${bw}" height="9" rx="4.5" fill="#fff" fill-opacity=".07"/>
+<rect x="${bx0}" y="${yy}" width="${(bw*v/mx).toFixed(1)}" height="9" rx="4.5" fill="${fin?C.rose:C.berry}"/>
+<text class="m" x="${bx0+bw+8}" y="${yy+8}" font-size="10.5" font-weight="${fin?650:400}" fill="${fin?C.petal:C.muted}">${v}</text>`;});
+  return s+'</svg>';
+}
+
 function vizBars(f,uid){
   const W=280,x0=12;let y=18,s='';
   f.groups.forEach(gr=>{
@@ -985,7 +1100,7 @@ ${blk(230,112,54,16,'rose')}${blk(230,132,54,16,'berry')}${blk(230,152,54,16,'ro
   return s;
 }
 
-const BUILDERS={pipeline:vizPipeline,planner:vizPlanner,rag:vizRag,bars:vizBars,waterfall:vizWaterfall,forecast:vizForecast,datamodel:vizModel,responsive:vizResponsive};
+const BUILDERS={risk:vizRisk,pipeline:vizPipeline,planner:vizPlanner,rag:vizRag,bars:vizBars,waterfall:vizWaterfall,forecast:vizForecast,datamodel:vizModel,responsive:vizResponsive};
 const viz=(d,uid)=>d&&BUILDERS[d.type]?BUILDERS[d.type](d,uid):'<div class="tile-fallback" aria-hidden="true"></div>';
 
 /* ================= rendering ================= */
